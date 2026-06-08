@@ -1,0 +1,29 @@
+{
+  "nav": {
+    "home": "首页",
+    "about": "关于"
+  },
+  "home": {
+    "title": "Vue3 项目已就绪 🚀",
+    "desc": "技术栈：Vue 3 + Vite + Vue Router + Pinia + Vue I18n",
+    "counterTitle": "Pinia 状态演示",
+    "currentCount": "当前计数：{count}",
+    "doubleCount": "双倍计数：{count}"
+  },
+  "about": {
+    "title": "关于项目",
+    "structureTitle": "项目结构说明",
+    "api": "接口请求模块，按业务拆分",
+    "assets": "静态资源，经构建处理",
+    "components": "通用可复用组件",
+    "composables": "组合式函数（Hooks）",
+    "layout": "页面布局组件",
+    "router": "路由配置（Hash 模式）",
+    "stores": "Pinia 状态管理",
+    "utils": "工具函数",
+    "views": "页面级组件"
+  },
+  "lang": {
+    "switch": "English"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About"
+  },
+  "home": {
+    "title": "Vue3 Project Ready 🚀",
+    "desc": "Tech Stack: Vue 3 + Vite + Vue Router + Pinia + Vue I18n",
+    "counterTitle": "Pinia State Demo",
+    "currentCount": "Current Count: {count}",
+    "doubleCount": "Double Count: {count}"
+  },
+  "about": {
+    "title": "About",
+    "structureTitle": "Project Structure",
+    "api": "API request modules, split by business",
+    "assets": "Static assets, processed by build",
+    "components": "Reusable components",
+    "composables": "Composable functions (Hooks)",
+    "layout": "Layout components",
+    "router": "Router config (Hash mode)",
+    "stores": "Pinia state management",
+    "utils": "Utility functions",
+    "views": "Page-level components"
+  },
+  "lang": {
+    "switch": "中文"
+  }
+}
