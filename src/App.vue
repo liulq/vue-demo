@@ -5,6 +5,7 @@
         <div class="nav-links">
           <RouterLink to="/" class="nav-link">{{ t('nav.home') }}</RouterLink>
           <RouterLink to="/about" class="nav-link">{{ t('nav.about') }}</RouterLink>
+          <RouterLink to="/login" class="nav-link">登录</RouterLink>
         </div>
         <button class="lang-btn" @click="toggleLocale">{{ t('lang.switch') }}</button>
       </nav>
@@ -60,11 +61,13 @@ console.log(count,message,a);
 
 .nav-bar {
   @include flex-between;
-  height: $header-height;
+  min-height: $header-height;
+  gap: $spacing-md;
 }
 
 .nav-links {
   display: flex;
+  flex-wrap: wrap;
   gap: $spacing-lg;
 }
 
@@ -100,5 +103,25 @@ console.log(count,message,a);
 .app-main {
   flex: 1;
   padding: $spacing-lg;
+}
+
+@media (max-width: 640px) {
+  .app-header {
+    padding: $spacing-sm $spacing-md;
+  }
+
+  .nav-bar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .nav-links {
+    width: 100%;
+    gap: $spacing-md;
+  }
+
+  .app-main {
+    padding: 0;
+  }
 }
 </style>

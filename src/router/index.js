@@ -12,6 +12,12 @@ const routes = [
     name: 'About',
     component: () => import('@/views/AboutView.vue'),
     meta: { keepAlive: false }
+  },
+  {
+    path: '/login',
+    name: 'Login',
+    component: () => import('@/views/LoginView.vue'),
+    meta: { keepAlive: false }
   }
 ]
 
