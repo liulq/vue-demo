@@ -1,7 +1,8 @@
 {
   "nav": {
     "home": "Home",
-    "about": "About"
+    "about": "About",
+    "login": "Login"
   },
   "home": {
     "title": "Vue3 Project Ready 🚀",
@@ -22,6 +23,25 @@
     "stores": "Pinia state management",
     "utils": "Utility functions",
     "views": "Page-level components"
+  },
+  "login": {
+    "brand": "Vue Demo",
+    "heroTitle": "Welcome Back",
+    "heroDesc": "Continue to your project workspace.",
+    "mode": "Account Login",
+    "title": "Log In to Vue Demo",
+    "account": "Account",
+    "accountPlaceholder": "Phone number or email",
+    "password": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "remember": "Remember me",
+    "forgot": "Forgot password",
+    "submit": "Log In",
+    "submitting": "Logging in...",
+    "requiredMessage": "Please enter your account and password",
+    "accountRequired": "Please enter your account",
+    "passwordRequired": "Please enter your password",
+    "successMessage": "Welcome, {account}"
   },
   "lang": {
     "switch": "中文"

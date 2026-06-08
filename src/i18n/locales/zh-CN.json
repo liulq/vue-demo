@@ -1,7 +1,8 @@
 {
   "nav": {
     "home": "首页",
-    "about": "关于"
+    "about": "关于",
+    "login": "登录"
   },
   "home": {
     "title": "Vue3 项目已就绪 🚀",
@@ -22,6 +23,25 @@
     "stores": "Pinia 状态管理",
     "utils": "工具函数",
     "views": "页面级组件"
+  },
+  "login": {
+    "brand": "Vue Demo",
+    "heroTitle": "欢迎回来",
+    "heroDesc": "继续进入你的项目工作台。",
+    "mode": "账号登录",
+    "title": "登录 Vue Demo",
+    "account": "账号",
+    "accountPlaceholder": "手机号或邮箱",
+    "password": "密码",
+    "passwordPlaceholder": "请输入密码",
+    "remember": "记住我",
+    "forgot": "忘记密码",
+    "submit": "登录",
+    "submitting": "登录中...",
+    "requiredMessage": "请填写账号和密码",
+    "accountRequired": "请输入账号",
+    "passwordRequired": "请输入密码",
+    "successMessage": "欢迎，{account}"
   },
   "lang": {
     "switch": "English"

@@ -5,7 +5,7 @@
         <div class="nav-links">
           <RouterLink to="/" class="nav-link">{{ t('nav.home') }}</RouterLink>
           <RouterLink to="/about" class="nav-link">{{ t('nav.about') }}</RouterLink>
-          <RouterLink to="/login" class="nav-link">登录</RouterLink>
+          <RouterLink to="/login" class="nav-link">{{ t('nav.login') }}</RouterLink>
         </div>
         <button class="lang-btn" @click="toggleLocale">{{ t('lang.switch') }}</button>
       </nav>

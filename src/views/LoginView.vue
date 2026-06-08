@@ -1,64 +1,83 @@
 <template>
   <section class="login-page">
     <div class="login-shell">
-      <div class="login-intro" aria-hidden="true">
-        <p class="eyebrow">Vue Demo</p>
-        <h1>欢迎回来</h1>
-        <p class="intro-text">登录后继续管理你的项目数据、状态和页面内容。</p>
-        <div class="status-panel">
-          <span class="status-dot"></span>
-          <span>多端访问已就绪</span>
+      <aside class="visual-panel" :aria-label="t('login.brand')">
+        <img class="visual-image" :src="loginVisual" alt="" />
+        <div class="visual-content">
+          <span class="brand-mark">{{ t('login.brand') }}</span>
+          <h1>{{ t('login.heroTitle') }}</h1>
+          <p>{{ t('login.heroDesc') }}</p>
         </div>
-      </div>
+      </aside>
 
-      <form class="login-form" @submit.prevent="handleSubmit">
-        <div class="form-heading">
-          <p class="eyebrow">Account</p>
-          <h2>登录</h2>
-        </div>
+      <main class="form-panel">
+        <form class="login-form" @submit.prevent="handleSubmit">
+          <div class="form-title">
+            <p>{{ t('login.mode') }}</p>
+            <h2>{{ t('login.title') }}</h2>
+          </div>
 
-        <label class="field">
-          <span>账号</span>
-          <input
-            v-model.trim="form.account"
-            type="text"
-            name="account"
-            autocomplete="username"
-            placeholder="请输入手机号或邮箱"
-          />
-        </label>
-
-        <label class="field">
-          <span>密码</span>
-          <input
-            v-model="form.password"
-            type="password"
-            name="password"
-            autocomplete="current-password"
-            placeholder="请输入密码"
-          />
-        </label>
-
-        <div class="form-options">
-          <label class="remember">
-            <input v-model="form.remember" type="checkbox" />
-            <span>记住我</span>
+          <label class="field">
+            <span>{{ t('login.account') }}</span>
+            <input
+              v-model.trim="form.account"
+              :class="{ 'is-error': errors.account }"
+              type="text"
+              name="account"
+              autocomplete="username"
+              :placeholder="t('login.accountPlaceholder')"
+              :aria-invalid="Boolean(errors.account)"
+              aria-describedby="account-error"
+              @input="clearError('account')"
+            />
+            <span v-if="errors.account" id="account-error" class="field-error">
+              {{ errors.account }}
+            </span>
           </label>
-          <a href="#" @click.prevent>忘记密码</a>
-        </div>
 
-        <button class="submit-btn" type="submit" :disabled="isSubmitting">
-          {{ isSubmitting ? '登录中...' : '登录' }}
-        </button>
+          <label class="field">
+            <span>{{ t('login.password') }}</span>
+            <input
+              v-model="form.password"
+              :class="{ 'is-error': errors.password }"
+              type="password"
+              name="password"
+              autocomplete="current-password"
+              :placeholder="t('login.passwordPlaceholder')"
+              :aria-invalid="Boolean(errors.password)"
+              aria-describedby="password-error"
+              @input="clearError('password')"
+            />
+            <span v-if="errors.password" id="password-error" class="field-error">
+              {{ errors.password }}
+            </span>
+          </label>
 
-        <p v-if="message" class="form-message" role="status">{{ message }}</p>
-      </form>
+          <div class="form-row">
+            <label class="remember">
+              <input v-model="form.remember" type="checkbox" />
+              <span>{{ t('login.remember') }}</span>
+            </label>
+            <a href="#" @click.prevent>{{ t('login.forgot') }}</a>
+          </div>
+
+          <button class="submit-btn" type="submit" :disabled="isSubmitting">
+            {{ isSubmitting ? t('login.submitting') : t('login.submit') }}
+          </button>
+
+          <p v-if="message" class="form-message" role="status">{{ message }}</p>
+        </form>
+      </main>
     </div>
   </section>
 </template>
 
 <script setup>
 import { reactive, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
+import loginVisual from '@/assets/images/login-workspace.png'
+
+const { t } = useI18n()
 
 const form = reactive({
   account: '',
@@ -66,14 +85,33 @@ const form = reactive({
   remember: true
 })
 
+const errors = reactive({
+  account: '',
+  password: ''
+})
+
 const isSubmitting = ref(false)
 const message = ref('')
 
+function clearError(field) {
+  errors[field] = ''
+  message.value = ''
+}
+
 function handleSubmit() {
   message.value = ''
+  errors.account = ''
+  errors.password = ''
 
-  if (!form.account || !form.password) {
-    message.value = '请填写账号和密码'
+  if (!form.account) {
+    errors.account = t('login.accountRequired')
+  }
+
+  if (!form.password) {
+    errors.password = t('login.passwordRequired')
+  }
+
+  if (errors.account || errors.password) {
     return
   }
 
@@ -81,7 +119,7 @@ function handleSubmit() {
 
   window.setTimeout(() => {
     isSubmitting.value = false
-    message.value = `欢迎，${form.account}`
+    message.value = t('login.successMessage', { account: form.account })
   }, 500)
 }
 </script>
@@ -89,98 +127,106 @@ function handleSubmit() {
 <style lang="scss" scoped>
 .login-page {
   min-height: calc(100vh - #{$header-height} - #{$spacing-lg * 2});
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: clamp(16px, 4vw, 48px);
-  color: #182235;
-  background:
-    linear-gradient(135deg, rgba(66, 184, 131, 0.14), rgba(36, 99, 235, 0.08)),
-    #f3f7fb;
+  display: grid;
+  place-items: center;
+  padding: clamp(20px, 5vw, 56px);
+  background: #eef4f8;
 }
 
 .login-shell {
-  width: min(100%, 980px);
+  width: min(100%, 1040px);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(320px, 420px);
-  min-height: 560px;
+  grid-template-columns: minmax(0, 1.05fr) minmax(360px, 440px);
   overflow: hidden;
-  border: 1px solid rgba(24, 34, 53, 0.08);
+  border: 1px solid #d9e4ea;
   border-radius: $radius-md;
   background: $bg-white;
-  box-shadow: 0 24px 70px rgba(24, 34, 53, 0.12);
+  box-shadow: 0 22px 56px rgba(24, 34, 53, 0.14);
 }
 
-.login-intro {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: $spacing-md;
-  padding: clamp(32px, 6vw, 64px);
+.visual-panel {
+  position: relative;
+  min-height: 620px;
+  overflow: hidden;
+  background: #102338;
+}
+
+.visual-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.visual-panel::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background: linear-gradient(
+    180deg,
+    rgba(16, 35, 56, 0.12) 0%,
+    rgba(16, 35, 56, 0.76) 100%
+  );
+}
+
+.visual-content {
+  position: absolute;
+  right: clamp(24px, 5vw, 56px);
+  bottom: clamp(24px, 5vw, 56px);
+  left: clamp(24px, 5vw, 56px);
+  z-index: 1;
   color: $bg-white;
-  background:
-    linear-gradient(rgba(26, 26, 46, 0.68), rgba(26, 26, 46, 0.78)),
-    url('https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1200&q=80')
-      center / cover;
 
   h1 {
-    max-width: 420px;
-    font-size: clamp(36px, 5vw, 58px);
-    line-height: 1.08;
+    margin-top: $spacing-md;
+    font-size: 46px;
+    line-height: 1.12;
     font-weight: 800;
+  }
+
+  p {
+    max-width: 360px;
+    margin-top: $spacing-sm;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: $font-size-md;
   }
 }
 
-.eyebrow {
-  color: $primary-color;
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 5px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: $radius-sm;
+  background: rgba(16, 35, 56, 0.34);
+  color: rgba(255, 255, 255, 0.92);
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0;
-  text-transform: uppercase;
 }
 
-.intro-text {
-  max-width: 420px;
-  color: rgba(255, 255, 255, 0.82);
-  font-size: $font-size-md;
-}
-
-.status-panel {
-  display: inline-flex;
-  width: fit-content;
+.form-panel {
+  display: flex;
   align-items: center;
-  gap: $spacing-sm;
-  margin-top: $spacing-lg;
-  padding: 10px 14px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: $radius-md;
-  background: rgba(255, 255, 255, 0.12);
-  color: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(10px);
-}
-
-.status-dot {
-  width: 9px;
-  height: 9px;
-  flex: 0 0 auto;
-  border-radius: 50%;
-  background: $primary-color;
-  box-shadow: 0 0 0 5px rgba(66, 184, 131, 0.18);
+  padding: clamp(32px, 5vw, 56px);
 }
 
 .login-form {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  width: 100%;
+  display: grid;
   gap: 18px;
-  padding: clamp(28px, 5vw, 52px);
 }
 
-.form-heading {
-  margin-bottom: $spacing-sm;
+.form-title {
+  margin-bottom: $spacing-md;
+
+  p {
+    color: $primary-hover;
+    font-size: $font-size-sm;
+    font-weight: 700;
+  }
 
   h2 {
-    margin-top: 6px;
+    margin-top: 4px;
     color: $header-bg;
     font-size: 30px;
     line-height: 1.2;
@@ -189,32 +235,52 @@ function handleSubmit() {
 
 .field {
   display: grid;
-  gap: $spacing-sm;
+  gap: 8px;
   color: $text-secondary;
   font-size: $font-size-sm;
-  font-weight: 600;
+  font-weight: 700;
+}
 
-  input {
-    width: 100%;
-    height: 48px;
-    border: 1px solid #dce3ea;
-    border-radius: $radius-md;
-    padding: 0 14px;
-    color: $text-primary;
-    font-size: $font-size-base;
-    outline: none;
-    transition:
-      border-color 0.2s,
-      box-shadow 0.2s;
+.field input {
+  width: 100%;
+  height: 48px;
+  border: 1px solid #cfdbe3;
+  border-radius: $radius-sm;
+  padding: 0 14px;
+  background: #fbfcfd;
+  color: $text-primary;
+  font-size: $font-size-base;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    background 0.2s;
 
-    &:focus {
-      border-color: $primary-color;
-      box-shadow: 0 0 0 4px rgba(66, 184, 131, 0.16);
-    }
+  &:focus {
+    border-color: $primary-color;
+    background: $bg-white;
+    box-shadow: 0 0 0 4px rgba(66, 184, 131, 0.14);
   }
 }
 
-.form-options {
+.field input.is-error {
+  border-color: #d93025;
+  background: #fffafa;
+
+  &:focus {
+    border-color: #d93025;
+    box-shadow: 0 0 0 4px rgba(217, 48, 37, 0.12);
+  }
+}
+
+.field-error {
+  color: #d93025;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.form-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -224,7 +290,7 @@ function handleSubmit() {
 
   a {
     color: $primary-hover;
-    font-weight: 600;
+    font-weight: 700;
   }
 }
 
@@ -245,18 +311,18 @@ function handleSubmit() {
   width: 100%;
   height: 50px;
   border: 0;
-  border-radius: $radius-md;
-  background: $primary-color;
+  border-radius: $radius-sm;
+  background: #243b53;
   color: $bg-white;
   font-size: $font-size-base;
-  font-weight: 700;
+  font-weight: 800;
   cursor: pointer;
   transition:
     background 0.2s,
     transform 0.2s;
 
   &:hover:not(:disabled) {
-    background: $primary-hover;
+    background: #1d3044;
     transform: translateY(-1px);
   }
 
@@ -267,48 +333,60 @@ function handleSubmit() {
 }
 
 .form-message {
-  min-height: 24px;
+  min-height: 22px;
   color: $primary-hover;
   font-size: $font-size-sm;
   text-align: center;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 820px) {
   .login-page {
     min-height: calc(100vh - #{$header-height});
     padding: $spacing-md;
-    align-items: flex-start;
+    place-items: start center;
   }
 
   .login-shell {
     grid-template-columns: 1fr;
-    min-height: auto;
   }
 
-  .login-intro {
-    min-height: 190px;
-    padding: $spacing-lg;
+  .visual-panel {
+    min-height: 220px;
+  }
 
+  .visual-content {
     h1 {
       font-size: 32px;
     }
+
+    p {
+      font-size: $font-size-sm;
+    }
   }
 
-  .intro-text {
-    font-size: $font-size-sm;
-  }
-
-  .status-panel {
-    display: none;
-  }
-
-  .login-form {
+  .form-panel {
     padding: $spacing-lg;
   }
 }
 
 @media (max-width: 420px) {
-  .form-options {
+  .login-page {
+    padding: 12px;
+  }
+
+  .visual-panel {
+    min-height: 176px;
+  }
+
+  .brand-mark {
+    min-height: 28px;
+  }
+
+  .form-title h2 {
+    font-size: 26px;
+  }
+
+  .form-row {
     align-items: flex-start;
     flex-direction: column;
     gap: $spacing-sm;
