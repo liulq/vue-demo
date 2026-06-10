@@ -20,18 +20,18 @@
           <label class="field">
             <span>{{ t('login.account') }}</span>
             <input
-              v-model.trim="form.account"
-              :class="{ 'is-error': errors.account }"
+              v-model.trim="form.username"
+              :class="{ 'is-error': errors.username }"
               type="text"
-              name="account"
+              name="username"
               autocomplete="username"
               :placeholder="t('login.accountPlaceholder')"
-              :aria-invalid="Boolean(errors.account)"
-              aria-describedby="account-error"
-              @input="clearError('account')"
+              :aria-invalid="Boolean(errors.username)"
+              aria-describedby="username-error"
+              @input="clearError('username')"
             />
-            <span v-if="errors.account" id="account-error" class="field-error">
-              {{ errors.account }}
+            <span v-if="errors.username" id="username-error" class="field-error">
+              {{ errors.username }}
             </span>
           </label>
 
@@ -75,18 +75,23 @@
 <script setup>
 import { reactive, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useRoute, useRouter } from 'vue-router'
 import loginVisual from '@/assets/images/login-workspace.png'
+import { useAuthStore } from '@/stores/auth'
 
 const { t } = useI18n()
+const route = useRoute()
+const router = useRouter()
+const authStore = useAuthStore()
 
 const form = reactive({
-  account: '',
+  username: '',
   password: '',
   remember: true
 })
 
 const errors = reactive({
-  account: '',
+  username: '',
   password: ''
 })
 
@@ -98,35 +103,44 @@ function clearError(field) {
   message.value = ''
 }
 
-function handleSubmit() {
+async function handleSubmit() {
   message.value = ''
-  errors.account = ''
+  errors.username = ''
   errors.password = ''
 
-  if (!form.account) {
-    errors.account = t('login.accountRequired')
+  if (!form.username) {
+    errors.username = t('login.accountRequired')
   }
 
   if (!form.password) {
     errors.password = t('login.passwordRequired')
   }
 
-  if (errors.account || errors.password) {
+  if (errors.username || errors.password) {
     return
   }
 
-  isSubmitting.value = true
-
-  window.setTimeout(() => {
+  try {
+    isSubmitting.value = true
+    await authStore.signIn(
+      {
+        username: form.username,
+        password: form.password
+      },
+      form.remember
+    )
+    router.replace(route.query.redirect || '/')
+  } catch (error) {
+    message.value = error.response?.data?.message || error.message || t('login.requiredMessage')
+  } finally {
     isSubmitting.value = false
-    message.value = t('login.successMessage', { account: form.account })
-  }, 500)
+  }
 }
 </script>
 
 <style lang="scss" scoped>
 .login-page {
-  min-height: calc(100vh - #{$header-height} - #{$spacing-lg * 2});
+  min-height: 100vh;
   display: grid;
   place-items: center;
   padding: clamp(20px, 5vw, 56px);
@@ -341,7 +355,7 @@ function handleSubmit() {
 
 @media (max-width: 820px) {
   .login-page {
-    min-height: calc(100vh - #{$header-height});
+    min-height: 100vh;
     padding: $spacing-md;
     place-items: start center;
   }

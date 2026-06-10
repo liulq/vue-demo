@@ -1,21 +1,41 @@
 {
   "nav": {
-    "home": "首页",
+    "dashboard": "工作台",
     "about": "关于",
-    "login": "登录"
+    "login": "登录",
+    "logout": "退出"
   },
   "home": {
-    "title": "Vue3 项目已就绪 🚀",
+    "title": "Vue3 项目已就绪",
     "desc": "技术栈：Vue 3 + Vite + Vue Router + Pinia + Vue I18n",
     "counterTitle": "Pinia 状态演示",
     "currentCount": "当前计数：{count}",
     "doubleCount": "双倍计数：{count}"
   },
+  "dashboard": {
+    "eyebrow": "AUTH WORKSPACE",
+    "title": "欢迎回来，{name}",
+    "summary": "这里是登录后的默认工作台，用来承载用户态、接口鉴权和后续业务模块入口。",
+    "authStatus": "登录状态",
+    "authenticated": "已认证",
+    "metricRoutes": "受保护路由",
+    "metricRoutesNote": "通过 meta.requiresAuth 管控",
+    "metricAuth": "失效处理",
+    "metricAuthNote": "接口返回 401 自动回登录页",
+    "metricStorage": "存储策略",
+    "metricStorageNote": "支持 localStorage / sessionStorage",
+    "nextTitle": "下一步建设",
+    "nextUser": "接入用户信息接口，刷新后恢复完整用户资料。",
+    "nextMenu": "根据角色生成侧边菜单和页面入口。",
+    "nextPermission": "补齐 403、按钮权限和业务级权限判断。",
+    "apiTitle": "请求凭证",
+    "apiDesc": "axios 请求拦截器会自动读取 token 并写入 Authorization 请求头。"
+  },
   "about": {
     "title": "关于项目",
     "structureTitle": "项目结构说明",
     "api": "接口请求模块，按业务拆分",
-    "assets": "静态资源，经构建处理",
+    "assets": "静态资源，经过构建处理",
     "components": "通用可复用组件",
     "composables": "组合式函数（Hooks）",
     "layout": "页面布局组件",

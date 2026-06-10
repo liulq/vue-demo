@@ -1,15 +1,35 @@
 {
   "nav": {
-    "home": "Home",
+    "dashboard": "Dashboard",
     "about": "About",
-    "login": "Login"
+    "login": "Login",
+    "logout": "Log out"
   },
   "home": {
-    "title": "Vue3 Project Ready 🚀",
+    "title": "Vue3 Project Ready",
     "desc": "Tech Stack: Vue 3 + Vite + Vue Router + Pinia + Vue I18n",
     "counterTitle": "Pinia State Demo",
     "currentCount": "Current Count: {count}",
     "doubleCount": "Double Count: {count}"
+  },
+  "dashboard": {
+    "eyebrow": "AUTH WORKSPACE",
+    "title": "Welcome back, {name}",
+    "summary": "This is the default signed-in workspace for user state, API authentication, and future business modules.",
+    "authStatus": "Auth status",
+    "authenticated": "Authenticated",
+    "metricRoutes": "Protected routes",
+    "metricRoutesNote": "Guarded by meta.requiresAuth",
+    "metricAuth": "Expiry handling",
+    "metricAuthNote": "401 responses return to login",
+    "metricStorage": "Storage modes",
+    "metricStorageNote": "Supports localStorage / sessionStorage",
+    "nextTitle": "Next Build Steps",
+    "nextUser": "Connect a user profile API and restore full user details after refresh.",
+    "nextMenu": "Generate navigation entries from roles.",
+    "nextPermission": "Add 403, button permissions, and business-level authorization.",
+    "apiTitle": "Request Credential",
+    "apiDesc": "The axios request interceptor reads the token and writes the Authorization header automatically."
   },
   "about": {
     "title": "About",

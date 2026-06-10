@@ -1,13 +1,18 @@
 <template>
-  <div id="app-layout">
+  <RouterView v-if="isBlankLayout" />
+
+  <div v-else id="app-layout">
     <header class="app-header">
       <nav class="nav-bar">
         <div class="nav-links">
-          <RouterLink to="/" class="nav-link">{{ t('nav.home') }}</RouterLink>
+          <RouterLink to="/dashboard" class="nav-link">{{ t('nav.dashboard') }}</RouterLink>
           <RouterLink to="/about" class="nav-link">{{ t('nav.about') }}</RouterLink>
-          <RouterLink to="/login" class="nav-link">{{ t('nav.login') }}</RouterLink>
         </div>
-        <button class="lang-btn" @click="toggleLocale">{{ t('lang.switch') }}</button>
+        <div class="nav-actions">
+          <span class="user-chip">{{ authStore.userLabel }}</span>
+          <button class="lang-btn" @click="toggleLocale">{{ t('lang.switch') }}</button>
+          <button class="logout-btn" @click="handleLogout">{{ t('nav.logout') }}</button>
+        </div>
       </nav>
     </header>
     <main class="app-main">
@@ -21,17 +26,23 @@
 </template>
 
 <script lang="ts" setup>
-import { RouterLink, RouterView } from 'vue-router'
+import { computed } from 'vue'
+import { RouterLink, RouterView, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { computed,ref } from 'vue'
-import { useRoute } from 'vue-router'
 import router from './router'
+import { useAuthStore } from '@/stores/auth'
 
 const { t, locale } = useI18n()
 const route = useRoute()
+const authStore = useAuthStore()
+
+authStore.restoreAuth()
+
+const isBlankLayout = computed(() => route.meta.layout === 'blank')
 
 const cachedViews = computed(() => {
-  return router.getRoutes()
+  return router
+    .getRoutes()
     .filter((r) => r.meta.keepAlive)
     .map((r) => r.name)
 })
@@ -40,11 +51,14 @@ function toggleLocale() {
   locale.value = locale.value === 'zh-CN' ? 'en' : 'zh-CN'
   localStorage.setItem('locale', locale.value)
 }
-// 利用你学过的泛型语法，为响应式数据指定类型
-const count = ref<number>(0); 
-const message = ref<string>('Hello Vue3');
-const a:[number,string]=[1,'ss'];
-console.log(count,message,a);
+
+async function handleLogout() {
+  await authStore.signOut()
+  router.replace({
+    name: 'Login',
+    query: { redirect: route.fullPath }
+  })
+}
 </script>
 
 <style lang="scss" scoped>
@@ -71,7 +85,27 @@ console.log(count,message,a);
   gap: $spacing-lg;
 }
 
-.lang-btn {
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.user-chip {
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: $spacing-xs $spacing-sm;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: $radius-sm;
+  color: $text-light;
+  font-size: $font-size-xs;
+  font-weight: 700;
+}
+
+.lang-btn,
+.logout-btn {
   padding: $spacing-xs $spacing-md;
   border: 1px solid $primary-color;
   border-radius: $radius-sm;
@@ -84,6 +118,15 @@ console.log(count,message,a);
   &:hover {
     background: $primary-color;
     color: $bg-white;
+  }
+}
+
+.logout-btn {
+  border-color: rgba(255, 255, 255, 0.2);
+  color: $text-light;
+
+  &:hover {
+    border-color: $primary-color;
   }
 }
 
@@ -118,6 +161,11 @@ console.log(count,message,a);
   .nav-links {
     width: 100%;
     gap: $spacing-md;
+  }
+
+  .nav-actions {
+    width: 100%;
+    flex-wrap: wrap;
   }
 
   .app-main {
